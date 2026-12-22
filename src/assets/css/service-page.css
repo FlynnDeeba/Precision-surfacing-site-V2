@@ -625,3 +625,14 @@ details p{padding:0 40px 22px 0;color:var(--mu);max-width:46em}
 .v3h .lb .lb-arrow:active{transform:translateY(-50%) scale(.94)}
 .v3h .lb .lb-arrow:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 @media(max-width:720px){.v3h .lb .lb-arrow{width:52px;height:52px}.v3h .lb .lb-arrow.prev{left:8px}.v3h .lb .lb-arrow.next{right:8px}.v3h .lb .lb-arrow svg{width:26px;height:26px}}
+/* Service heroes on mobile/tablet: show the 3 project photos inside the dark hero
+   (desktop shows them in the right-hand column). One wide on top, two below; each opens the lightbox. */
+@media(max-width:899px){
+.svc-page .v3h .hero .hero-strip{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:34px}
+.svc-page .v3h .hero .hs-tile{position:relative;display:block;width:100%;aspect-ratio:4/3;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;background:#1c1c1d}
+.svc-page .v3h .hero .hs-tile:nth-child(1){grid-column:1 / -1;aspect-ratio:16/10}
+.svc-page .v3h .hero .hs-tile img,.svc-page .v3h .hero .hs-tile .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc-page .v3h .hero .hs-tile::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);border-radius:10px}
+.svc-page .v3h .hero .hs-tile:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.svc-page .v3h .hero .hero-copy{padding-bottom:40px}
+}

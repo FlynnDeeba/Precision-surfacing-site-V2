@@ -1,4 +1,28 @@
 {% set svc = services | sort(false, false, "order") %}
+{# Desktop header (981px+): same design as the service pages' header. Below 981px the
+   original .sitebar + burger menu is used instead — see site-header.css. #}
+<header class="psh" id="psh">
+  <div class="w">
+    <a class="logo" href="/" aria-label="{{ site.name }} home"><b>PRECISION</b><span>SURFACING</span></a>
+    <nav class="nav" aria-label="Main">
+      <div class="ndd"><a href="/services/{{ svc[0].slug }}/" class="ndd-t" aria-haspopup="true">Surfaces<svg class="chev" width="11" height="7" viewBox="0 0 11 7" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M1 1l4.5 4.5L10 1"/></svg></a><div class="ndd-m">{% for s in svc %}<a href="/services/{{ s.slug }}/"{% if page.url == "/services/" + s.slug + "/" %} aria-current="page"{% endif %}>{{ s.navLabel }}<small>{{ s.navNote }}</small></a>{% endfor %}</div></div>
+      {% for l in [["Gallery", "/gallery/"], ["Articles", "/articles/"], ["Contact", "/contact/"]] %}<a href="{{ l[1] }}"{% if page.url == l[1] %} aria-current="page"{% endif %}>{{ l[0] }}</a>
+      {% endfor %}
+    </nav>
+    <a class="btn" href="/get-a-quote/">Get a free quote</a>
+  </div>
+</header>
+<script>
+  (function () {
+    var h = document.getElementById("psh");
+    /* pages that open on a dark hero start transparent; anything else gets the solid bar straight away */
+    var hasHero = document.querySelector(".hero, .simple-head, .art-hero, .gal-head");
+    function on() { h.classList.toggle("scrolled", !hasHero || window.scrollY > 24); }
+    if (!hasHero) on();
+    document.addEventListener("DOMContentLoaded", function () { hasHero = document.querySelector(".hero, .simple-head, .art-hero, .gal-head"); on(); });
+    window.addEventListener("scroll", on, { passive: true });
+  })();
+</script>
 <header class="sitebar">
   <a class="sitebar-logo" href="/" aria-label="{{ site.name }} — home"><span class="l1">{{ site.logoMain }}</span><span class="l2">{{ site.logoSub }}</span></a>
   <div class="sitebar-links">

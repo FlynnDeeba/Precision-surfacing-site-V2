@@ -1,0 +1,11 @@
+{# FAQ accordion. Needs: qa (list of {q, a}), copy.faq (optional). #}
+{% if qa %}
+<section class="band fq" id="faq">
+<div class="w two">
+<div><p class="eb">FAQs</p><h2>{{ copy.faq or "Common questions" }}</h2><p class="lead">Anything else, just ask. Call, email or send the form and we'll get straight back to you.</p></div>
+<div>
+{%- for f in qa %}<details><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor -%}
+</div>
+</div>
+</section>
+{% endif %}

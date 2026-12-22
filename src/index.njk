@@ -1,15 +1,40 @@
 ---
-layout: layouts/base.njk
+layout: layouts/sp-base.njk
 title: "Precision Surfacing — Norfolk's driveway & surfacing specialists"
 description: "Resin, tar & chip, tarmac, block paving and gravel, laid in-house across Norfolk. Four generations of surfacing expertise, on a base built to take it."
-bodyClass: "home"
-extraJs: home.js
+bodyClass: "home-page"
+extraCss2: service-hero.css
+howEyebrow: "Our process"
+copy:
+  areas: "Surfacing right across Norfolk"
+  faq: "Common questions"
+homeArticles:
+  - /articles/resin-vs-block-paving/
+  - /articles/how-to-choose-a-driveway-colour/
+  - /articles/looking-after-a-new-driveway/
+faqs:
+  - q: "Do you take a deposit?"
+    a: "No. We don't ask for a deposit on any job. You pay once the work is done and you're happy with it."
+  - q: "How quickly can I get a quote?"
+    a: "Usually within 24 hours of first getting in touch. We come out, measure up and check what's under your current drive, and we'll often price it the same day."
+  - q: "Do you use subcontractors?"
+    a: "No. Every job is done in-house by our own team, from the dig-out and base to the finished surface. The people who quote your job are the people who lay it."
+  - q: "Are you insured?"
+    a: "Yes. We carry £5m public liability cover on every job."
+  - q: "Which surface is right for my driveway?"
+    a: "It depends on the look you want, your budget, how the drive drains and how much traffic it takes. Resin bound is seamless and permeable, tar and chip suits rural and period properties, tarmac is quick and cost-effective, block paving is classic and repairable, and gravel is the lowest-cost option. We'll talk you through the options at the site visit."
+  - q: "Do I need planning permission for a new driveway?"
+    a: "Usually not, if the surface is permeable or drains into a lawn or border on your own property. If you're laying a non-permeable surface over more than 5 square metres of front garden that drains onto the road, you'll need permission. We'll tell you which applies to your drive."
+  - q: "Where do you work?"
+    a: "We're based in Taverham, just outside Norwich, and work right across Norfolk, from the coast to the Broads and the Brecks."
 ---
-  {# Full-bleed photo hero — the three strongest photos on the site, across surfaces.
-     Each is labelled with its surface and village so a visitor knows what they're looking at. #}
+{% set qa = faqs %}
+{% set arr %}<svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg>{% endset %}
+<div class="v3h"><div class="home">
+  {# Full-bleed photo hero — unchanged from the previous homepage. #}
   <section class="hero hero--full" data-theme="dark">
     <div class="hero-media" aria-hidden="true">
-      <img class="hs-slide is-active" src="/assets/images/tar-and-chip/projects/the-old-hall/the-old-hall-tar-and-chip-driveway-finished.webp" alt="" fetchpriority="high" decoding="async" data-cap="Tar &amp; chip · The Old Hall">
+      <img class="hs-slide is-active" src="/assets/images/tar-and-chip/projects/the-old-hall/the-old-hall-tar-and-chip-driveway-hero.jpg" alt="" fetchpriority="high" decoding="async" data-cap="Tar &amp; chip · The Old Hall">
       <img class="hs-slide" data-src="/assets/images/tar-and-chip/projects/north-walsham/north-walsham-tar-and-chip-driveway-closeup-hero.webp" alt="" loading="lazy" decoding="async" data-cap="Tar &amp; chip · North Walsham">
       <img class="hs-slide hs-pos-b" data-src="/assets/images/tarmac/projects/sheringham-grey/sheringham-grey-tarmac-driveway.webp" alt="" loading="lazy" decoding="async" data-cap="Tarmac · Sheringham">
       <img class="hs-slide hs-pos-br" data-src="/assets/images/block-paving/projects/st-faiths/st-faiths-block-paving-driveway-finished.webp" alt="" loading="lazy" decoding="async" data-cap="Block paving · St Faiths">
@@ -27,87 +52,46 @@ extraJs: home.js
       <div class="hero-dots" id="heroDots" role="tablist" aria-label="Featured projects"></div>
     </div>
   </section>
+</div></div>
 
-  <!-- hero → about fade: desktop only. On mobile, About stays on the dark. -->
-  <div class="section-fade section-fade--grain fade-desk" aria-hidden="true"></div>
+{% include "sp/why-precision.njk" %}
 
-  <!-- ABOUT — headline first, then four facts as a single column of big figures -->
-  <section class="sec" id="about" data-theme="light">
-    <div class="about-lead">
-      <div class="kicker rv"><span class="num">00</span> Who we are</div>
-      <p class="about-copy rv"><strong>Setting the standard</strong> for transparency, professionalism and workmanship in the driveway industry. The team that quotes your job is the team that lays it, from a hassle-free quotation to a finish that adds to your home.</p>
-    </div>
-    <ul class="facts">
-      <li class="rv"><span class="fig">£0</span><span class="lab">Deposit required</span></li>
-      <li class="rv"><span class="fig">£5m</span><span class="lab">Public liability cover</span></li>
-      <li class="rv"><span class="fig">24hr</span><span class="lab">From first contact to quotation</span></li>
-      <li class="rv"><span class="fig">100%</span><span class="lab">Of every job done in-house</span></li>
-    </ul>
-  </section>
+<section class="band sep" id="services">
+<div class="w">
+<p class="eb">What we do</p>
+<h2>Five surfaces, all laid by our own team</h2>
+<p class="lead">Every one built on a properly dug and compacted base, so it lasts.</p>
+<div class="bento b5">
+{% for sv in surfaceTiles %}
+<article class="tile{% if loop.first %} t0{% endif %}">
+<figure class="bgph"><img src="{{ sv.img }}" alt="{{ sv.alt }}" loading="lazy" decoding="async"></figure>
+<div class="ov"></div>
+<a class="tl-link" href="{{ sv.url }}"><span class="cap"><span class="ln" aria-hidden="true"></span><h3>{{ sv.name }}</h3><p>{{ sv.text }}</p><span class="go">Explore {{ sv.name | lower }} {{ arr | safe }}</span></span></a>
+</article>
+{% endfor %}
+</div>
+</div>
+</section>
 
-  <!-- about → light fade: mobile only (the dark run ends here) -->
-  <div class="section-fade section-fade--grain fade-mob" aria-hidden="true"></div>
+<section class="band sep" id="articles">
+<div class="w">
+<div class="sec-top"><div><p class="eb">Articles</p><h2>Advice before you choose</h2></div><a class="all-link" href="/articles/">All articles {{ arr | safe }}</a></div>
+<div class="grid tgrid sw">
+{% for url in homeArticles %}{% for p in collections.all %}{% if p.url == url %}
+<a class="tcard acard" href="{{ p.url }}">
+<figure class="ph"><img src="{{ p.data.cover }}" alt="{{ p.data.coverAlt }}" loading="lazy" decoding="async"></figure>
+<span class="atag">{{ p.data.tag.split(" · ")[0] }} · {{ p.data.readTime }}</span>
+<h3>{{ p.data.artTitle | striptags }}</h3>
+<p>{{ p.data.description }}</p>
+<span class="go">Read article {{ arr | safe }}</span>
+</a>
+{% endif %}{% endfor %}{% endfor %}
+</div>
+</div>
+</section>
 
-  <!-- SERVICES -->
-  <section class="sec light" id="services" data-theme="light">
-    
-    <h2 class="kicker rv"><span class="num">01</span> What we do</h2>
-    <div class="svc">
-      <a class="svc-card rv" href="/services/resin/"><img class="svc-img" src="/assets/images/resin/projects/wells-silver-grey/wells-silver-grey-resin-driveway-closeup.webp" alt="Resin bound driveway, Wells" loading="lazy" decoding="async"><span class="svc-content"><span class="svc-text"><span class="n">01</span><h3>Resin bound</h3><p>Permeable, seamless, fifty-plus colours.</p></span><span class="svc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
-      <a class="svc-card rv" href="/services/tar-and-chip/"><img class="svc-img" src="/assets/images/tar-and-chip/projects/the-old-hall/the-old-hall-tar-and-chip-driveway-closeup.webp" alt="Tar &amp; chip driveway close-up, The Old Hall" loading="lazy" decoding="async"><span class="svc-content"><span class="svc-text"><span class="n">03</span><h3>Tar &amp; chip</h3><p>Rustic surface dressing, built tough.</p></span><span class="svc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
-      <a class="svc-card rv" href="/services/tarmac/"><img class="svc-img" src="/assets/images/tarmac/projects/sheringham-grey/sheringham-grey-tarmac-driveway.webp" alt="Tarmac driveway, Sheringham" loading="lazy" decoding="async"><span class="svc-content"><span class="svc-text"><span class="n">02</span><h3>Tarmac</h3><p>Fast, durable and cost-effective.</p></span><span class="svc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
-      <a class="svc-card rv" href="/services/block-paving/"><img class="svc-img" src="/assets/images/block-paving/projects/st-faiths/st-faiths-block-paving-driveway-finished.webp" alt="Block paving driveway, St Faiths" loading="lazy" decoding="async"><span class="svc-content"><span class="svc-text"><span class="n">04</span><h3>Block paving</h3><p>Classic, hard-wearing, fully bespoke.</p></span><span class="svc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
-      <a class="svc-card rv" href="/services/gravel/"><img class="svc-img" src="/assets/images/gravel/projects/easton/easton-tar-and-chip-driveway-1.webp" alt="Gravel driveway, Easton" loading="lazy" decoding="async"><span class="svc-content"><span class="svc-text"><span class="n">05</span><h3>Gravel</h3><p>Natural, well-drained, low cost.</p></span><span class="svc-arrow"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span></a>
-    </div>
-  </section>
+{% include "sp/how.njk" %}
+{% include "sp/areas.njk" %}
+{% include "sp/faq.njk" %}
 
-  <!-- EXPERT GUIDES -->
-  <section class="sec light" id="guides" data-theme="light">
-    
-    <h2 class="kicker rv"><span class="num">02</span> Articles</h2>
-    <div class="art">
-      <a class="art-card rv" href="/articles/resin-vs-block-paving/"><div class="art-meta"><span>Comparison</span><span>4 min read</span></div><h3>Resin vs block paving — which is right for you?</h3><p>The honest trade-offs on cost, drainage, maintenance and looks, so you can pick with your eyes open.</p><div class="art-read">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
-      <a class="art-card rv" href="/articles/how-to-choose-a-driveway-colour/"><div class="art-meta"><span>Design</span><span>3 min read</span></div><h3>How to choose a driveway colour</h3><p>How light, brickwork and kerb appeal should steer your blend — and the colours that date fastest.</p><div class="art-read">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
-      <a class="art-card rv" href="/articles/looking-after-a-new-driveway/"><div class="art-meta"><span>Maintenance</span><span>5 min read</span></div><h3>Looking after a new driveway</h3><p>The simple seasonal routine that keeps a surface looking laid-yesterday for years.</p><div class="art-read">Read guide <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></a>
-    </div>
-  </section>
-
-
-  <!-- GET STARTED -->
-  <section class="start" id="start" data-theme="dark">
-   <div class="start-grid">
-    <div class="start-intro">
-    <div class="kicker rv"><span class="num" style="color:var(--gold)">03</span> Next step</div>
-    <h2 class="dh rv">Get <em>started.</em></h2>
-    <p class="sec-lede rv">A few details and we'll come out, measure up and price it properly — no obligation.</p>
-    </div>
-    <div class="start-form">
-    <a class="start-go rv" href="/get-a-quote/">Start your free quote <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <div class="start-or rv">or</div>
-    <div class="start-contact rv">
-      <a href="{{ site.phoneHref }}"><span class="sc-k" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L19 13l2 5v3a1 1 0 0 1-1 1C11 22 2 13 2 4a1 1 0 0 1 1-1z"/></svg></span> {{ site.phone }}</a>
-      <a href="mailto:{{ site.email }}"><span class="sc-k" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span> {{ site.email }}</a>
-    </div>
-    </div>
-   </div>
-  </section>
-
-  {% set coverageDark = true %}
-  {% include "partials/areas.njk" %}
-
-  <div class="lb" id="lb" role="dialog" aria-modal="true">
-    <div class="lb-top"><button class="lb-x" id="lbX">CLOSE ✕</button></div>
-    <div class="lb-stage">
-      <div class="lb-view">
-        <div class="lb-head">
-          <span class="lb-label"><span class="lb-pl" id="lbPlace"></span><span class="lb-sep"> — </span><span class="lb-ti" id="lbTitle"></span></span>
-          <span class="lb-count" id="lbCount">01 / 06</span>
-        </div>
-        <div class="lb-frame-wrap">
-          <div class="lb-frame" id="lbFrame"></div>
-          <button class="lb-arrow prev" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
-          <button class="lb-arrow next" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
-        </div>
-      </div>
-    </div>
-  </div>
+<script src="{{ '/assets/js/home.js' | bust }}" defer></script>

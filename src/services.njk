@@ -1,12 +1,70 @@
+---js
+{
+  // Tarmac, tar & chip, gravel… — one page per service. The hero below is the original
+  // V3 service hero (styled by service-hero.css, scoped under .v3h); everything under it
+  // comes from layouts/service-page.njk.
+  // Skipped here: customPage services (own template, e.g. services-resin.njk) and
+  // comingSoon services (services-soon.njk).
+  pagination: {
+    data: "services",
+    size: 1,
+    alias: "service",
+    addAllPagesToCollections: true,
+    before: (data) => data.filter((s) => !s.customPage && !s.comingSoon)
+  },
+  permalink: "/services/{{ service.slug }}/",
+  layout: "layouts/service-page.njk",
+  extraCss2: "service-hero.css",
+  eleventyComputed: {
+    title: "{{ service.title | safe }}",
+    description: "{{ service.heroLede | safe }}",
+    bodyClass: "svc-page svc-{{ service.slug }}"
+  }
+}
 ---
-pagination:
-  data: services
-  size: 1
-  alias: service
-  addAllPagesToCollections: true
-permalink: "/services/{{ service.slug }}/"
-layout: layouts/service.njk
-eleventyComputed:
-  title: "{{ service.title | safe }}"
-  description: "{{ service.heroLede | safe }}"
----
+{% set s = service %}
+<div class="v3h">
+<section class="hero" data-theme="dark" data-service="{{ s.slug }}">
+  <div class="hero-copy">
+    <div class="hero-text">
+      <span class="eyebrow">{{ s.eyebrow }}</span>
+      <span class="hbar" aria-hidden="true"></span>
+      <h1>{% if s.h1Html %}{{ s.h1Html | safe }}{% else %}{{ s.h1Lead }} <em>{{ s.h1Em }}</em>{% endif %}</h1>
+      {% if s.heroLede and not s.hideHeroLede %}<p class="lede">{{ s.heroLede }}</p>{% endif %}
+    </div>
+    {% if s.workVisible and s.workLayout != "stack" %}
+    <div class="hero-strip">
+      {% for w in s.workVisible %}<button type="button" class="hs-tile" data-lb="{{ loop.index0 }}" onclick="openLB({{ loop.index0 }})" aria-label="View {{ w.title }}, {{ w.place }}">{% if w.img %}<img src="{{ w.img }}" alt="{{ w.title }}, {{ w.place }}"{% if w.pos %} style="object-position:{{ w.pos }}"{% endif %}>{% else %}<span class="ph resin {{ w.blend }}"></span>{% endif %}</button>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  {% if s.specbar %}
+  <div class="specbar">
+    {% for sp in s.specbar %}<div class="sp"><b>{{ sp.big }}</b><span>{{ sp.small }}</span></div>{% endfor %}
+  </div>
+  {% endif %}
+</section>
+
+<!-- lightbox for the hero photos -->
+<div class="lb" id="lb">
+  <div class="lb-top"><button class="lb-x" id="lbX" aria-label="Close">CLOSE ✕</button></div>
+  <div class="lb-stage">
+    <div class="lb-view">
+      <div class="lb-head">
+        <span class="lb-label"><span class="lb-pl" id="lbPlace"></span><span class="lb-sep"> — </span><span class="lb-ti" id="lbTitle"></span></span>
+        <span class="lb-count" id="lbCount">01 / 01</span>
+      </div>
+      <div class="lb-frame-wrap">
+        <div class="lb-frame" id="lbFrame"></div>
+        <button class="lb-arrow prev" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="lb-arrow next" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script>
+  window.WORK = {{ s.workVisible | dump | safe }};
+  window.WORK_LAYOUT = {{ (s.workLayout or "mosaic") | dump | safe }};
+</script>
+<script src="{{ '/assets/js/service.js' | bust }}"></script>

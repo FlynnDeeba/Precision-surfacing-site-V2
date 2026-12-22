@@ -1,0 +1,32 @@
+---
+layout: layouts/base.njk
+# Shared standalone design (from the "Precision Surfacing resin page" export), used by the
+# homepage and the service pages: own header/footer, fonts, CSS and JS — see base.njk.
+standalone: true
+hideChrome: true
+extraCss: service-page.css
+extraJs: service-page.js
+pageFonts: "https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Raleway:wght@100..900&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap"
+---
+{% set slug = service.slug if service else svcSlug %}
+{% set svcValue = { "resin": "Resin bound", "tarmac": "Tarmac", "tar-and-chip": "Tar and chip", "gravel": "Gravel", "block-paving": "Block paving" }[slug] %}
+{% set qa = faqs or (service.faqs if service else null) %}
+{% include "sp/header.njk" %}
+
+<main>
+{{ content | safe }}
+</main>
+
+{% include "sp/footer.njk" %}
+
+{% if qa %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [{% for f in qa %}
+    { "@type": "Question", "name": {{ f.q | dump | safe }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | dump | safe }} } }{% if not loop.last %},{% endif %}{% endfor %}
+  ]
+}
+</script>
+{% endif %}

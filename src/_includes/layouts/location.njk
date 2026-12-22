@@ -1,101 +1,109 @@
 ---
-layout: layouts/base.njk
-extraCss: location.css
-bodyClass: "loc"
+layout: layouts/sp-base.njk
 ---
+{# Location landing page (/locations/driveways-*/ and /locations/resin-driveways-*/).
+   Same structure as the homepage, with local sections: a local hero, "built for {town}",
+   real work photos from the town when we have them, the villages around it and local FAQs.
+   Data: _data/locations.js (note, nearby, villages, faqs), _data/locationWork.js. #}
 {% set resin = (locKind == "resin") %}
-{# Real projects in this town, if we have any. Drives the "our work" section and
-   shifts the section numbers below it. See _data/locationWork.js. #}
 {% set work = locationWork.resin[loc.slug] if resin else locationWork.all[loc.slug] %}
-{% set nNear = 3 if work else 2 %}
-{% set nStart = (nNear + 1) if loc.nearby.length else nNear %}
+{% set qa = loc.faqs %}
+{% set Name = ("T" + loc.name.slice(1)) if loc.name.indexOf("the ") == 0 else loc.name %}
+{% set what = "Resin driveways" if resin else "Driveways" %}
+{% set copy = { lay: ("the resin" if resin else "the surface"), faq: (what + " in " + loc.name + ": your questions") } %}
+{% set arr %}<svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg>{% endset %}
 
-<section class="hero" data-theme="dark">
-  <div class="hero-copy">
-    <div class="hero-text">
-      <span class="eyebrow">{% if resin %}Resin driveways{% else %}Driveways &amp; surfacing{% endif %} · Norfolk</span>
-      <h1>{% if resin %}Resin driveways<br>in <em>{{ loc.name }}.</em>{% else %}Driveways<br>in <em>{{ loc.name }}.</em>{% endif %}</h1>
-      <p class="lede">{{ loc.note }}</p>
-      <a class="start-go loc-hero-cta" href="/get-a-quote/">Get a free quote <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
+{# Fallback photos, rotated by town so neighbouring pages don't all open on the same shot. #}
+{% set pool = [
+  "/assets/images/resin/projects/holt-golden-harvest/holt-golden-harvest-resin-driveway-finished.webp",
+  "/assets/images/resin/projects/wells-silver-grey/wells-silver-grey-resin-driveway-finished.webp",
+  "/assets/images/resin/projects/sheringham-golden-path/sheringham-golden-path-resin-driveway-finished.webp",
+  "/assets/images/resin/projects/kings-lynn-grey-marble/kings-lynn-grey-marble-resin-driveway-finished.webp",
+  "/assets/images/resin/projects/burnham-golden-harvest/burnham-golden-harvest-resin-driveway-finished.webp",
+  "/assets/images/resin/projects/wymondham-shadow-blue/wymondham-shadow-blue-resin-driveway-finished.webp"
+] if resin else [
+  "/assets/images/tar-and-chip/projects/the-old-hall/the-old-hall-tar-and-chip-driveway-finished.webp",
+  "/assets/images/resin/projects/holt-golden-harvest/holt-golden-harvest-resin-driveway-finished.webp",
+  "/assets/images/tarmac/projects/sheringham-grey/sheringham-grey-tarmac-driveway-finished.webp",
+  "/assets/images/block-paving/projects/st-faiths/st-faiths-block-paving-driveway-finished.webp",
+  "/assets/images/gravel/projects/norwich-block-edged/norwich-block-edged-gravel-driveway-finished.webp",
+  "/assets/images/tar-and-chip/projects/north-walsham/north-walsham-tar-and-chip-driveway-finished.webp",
+  "/assets/images/resin/projects/wells-silver-grey/wells-silver-grey-resin-driveway-finished.webp",
+  "/assets/images/tarmac/projects/red-border/red-border-tarmac-driveway-finished.webp"
+] %}
+{% set heroImg = work.photos[0].src if work else (loc.photo.src if loc.photo else pool[loc.i % pool.length]) %}
+{% set heroAlt = work.photos[0].alt if work else (loc.photo.alt if loc.photo else "Driveway laid by Precision Surfacing, Norfolk") %}
+{% set localImg = work.photos[1].src if (work and work.photos.length > 1) else pool[(loc.i + 3) % pool.length] %}
+{% set localAlt = work.photos[1].alt if (work and work.photos.length > 1) else "A finished driveway laid by our own team" %}
+
+<section class="shero hero2 loc-hero" id="top">
+<figure class="bgph"><img src="{{ heroImg }}" alt="{{ heroAlt }}" fetchpriority="high" decoding="async"></figure>
+<div class="ov"></div>
+<div class="w sh-in"><div class="t">
+<p class="eb loc-pin"><svg width="12" height="15" viewBox="0 0 12 15" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 14s5-4.6 5-8.2A5 5 0 0 0 1 5.8C1 9.4 6 14 6 14z"/><circle cx="6" cy="5.8" r="1.8"/></svg>{{ what }} in {{ loc.name }}</p>
+<span class="hbar" aria-hidden="true"></span>
+<h1>{% if resin %}Resin bound driveways in {{ loc.name }}{% else %}Your local driveway specialists in {{ loc.name }}{% endif %}</h1>
+<p class="lead">{% if resin %}Permeable, seamless resin driveways across {{ loc.name }} and the villages around it, laid by our own team from our base in Taverham.{% else %}Resin bound, tar and chip, tarmac, block paving and gravel across {{ loc.name }} and the villages around it, from our base in Taverham.{% endif %}</p>
+<div class="hbtn"><a class="btn p" href="#quote">Get a free quote</a><a class="btn o" href="#how">How we work</a></div>
+<ul class="ticks"><li>Fully insured</li><li>Free quotes</li><li>Same-day reply</li><li>No deposit</li></ul>
+</div></div>
 </section>
 
-<!-- dark → light transition -->
-<div class="section-fade section-fade--grain" aria-hidden="true"></div>
+{% include "sp/why-precision.njk" %}
 
-<section class="sec" data-theme="light">
-  <div class="sec-head">
-    <span class="kicker">01 — {% if resin %}Resin in{% else %}Surfacing in{% endif %} {{ loc.name }}</span>
-    <h2 class="dh">{% if resin %}Seamless resin, <em>locally laid.</em>{% else %}Every surface, <em>done properly.</em>{% endif %}</h2>
-    {% set nearList %}{% for n in loc.nearby %}{{ n.name }}{% if loop.revindex0 == 1 %} and {% elif not loop.last %}, {% endif %}{% endfor %}{% endset %}
-    {% if resin %}
-    <p class="sec-lede">We lay resin bound driveways across {{ loc.name }}{% if loc.nearby.length %} and nearby {{ nearList }}{% endif %} — permeable, seamless and available in over fifty colours. Every drive is dug out, built up and laid by our own team.</p>
-    {% else %}
-    <p class="sec-lede">Precision Surfacing installs driveways across {{ loc.name }}{% if loc.nearby.length %} and nearby {{ nearList }}{% endif %}. Resin bound, tarmac, tar &amp; chip, block paving or gravel — we survey the ground, build the base to last and lay every surface in-house, never subcontracted.</p>
-    {% endif %}
-  </div>
-
-  {% if resin %}
-  <div class="loc-resin">
-    <a class="loc-linkcard" href="/services/resin/">
-      <img src="/assets/images/resin/projects/wells-silver-grey/wells-silver-grey-resin-driveway-finished.webp" alt="Resin bound driveway, {{ loc.name }}" loading="lazy" decoding="async">
-      <span class="loc-linkcard-t"><b>Resin bound driveways</b><span>Permeable · seamless · fifty-plus colours</span></span>
-      <span class="loc-linkcard-go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
-  </div>
-  {% else %}
-  {% include "partials/services-grid.njk" %}
-  {% endif %}
+<section class="band sep" id="services">
+<div class="w">
+<div class="sec-top"><div><p class="eb">{{ "Surfaces" if resin else "Services" }} in {{ loc.name }}</p><h2>What we do</h2></div><p class="sec-note">{% if resin %}Resin is our speciality, but we lay every surface below across {{ loc.name }}, each with a free site visit and a detailed proposal.{% else %}Every surface is available across {{ loc.name }} and the villages around it, each with a free site visit and a detailed proposal.{% endif %}</p></div>
+<div class="bento b5">
+{% for sv in surfaceTiles %}
+<article class="tile{% if loop.first %} t0{% endif %}">
+<figure class="bgph"><img src="{{ sv.img }}" alt="{{ sv.alt }}" loading="lazy" decoding="async"></figure>
+<div class="ov"></div>
+<a class="tl-link" href="{{ sv.url }}"><span class="cap"><span class="ln" aria-hidden="true"></span><h3>{{ sv.name }}</h3><p>{{ sv.text }}</p><span class="go">Explore {{ sv.name | lower }} {{ arr | safe }}</span></span></a>
+</article>
+{% endfor %}
+</div>
+</div>
 </section>
 
+<section class="band loc-local" id="local">
+<div class="w two">
+<div>
+<p class="eb">{{ what }} in {{ loc.name }}</p>
+<h2>{% if resin %}Resin laid properly in {{ loc.name }}{% else %}Driveways built for {{ loc.name }}{% endif %}</h2>
+<p class="lead">{{ loc.note }}</p>
+<p class="lead">{% if resin %}Every resin drive starts with the base. We dig out, lay and compact the sub-base, then mix and trowel the resin by hand, all with our own team. Nothing is subcontracted.{% else %}We survey the ground, build the base to last and lay every surface in-house, never subcontracted. Every job starts with a free site visit and a detailed proposal with one clear price.{% endif %}</p>
+{% if work %}<p class="lead">We've already laid {{ work.surfaces | join(" and ") | lower }} in {{ loc.name }}. The photos on this page are from those jobs.</p>{% endif %}
+</div>
+<figure class="ph loc-ph"><img src="{{ localImg }}" alt="{{ localAlt }}" loading="lazy" decoding="async"></figure>
+</div>
+{% if work and work.photos.length > 2 %}
+<div class="w"><div class="locw">
+{% for ph in work.photos %}{% if loop.index0 > 1 %}<figure class="ph"><img src="{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" decoding="async"></figure>{% endif %}{% endfor %}
+</div></div>
+{% endif %}
 {% if work %}
-<section class="sec loc-work" data-theme="light">
-  <span class="kicker">02 — Our work in {{ loc.name }}</span>
-  <h2 class="dh">Laid by us, <em>in {{ loc.name }}.</em></h2>
-  <p class="sec-lede">Photographs from {{ loc.name }} itself — {{ work.surfaces | join(" and ") | lower }}, dug out, built up and finished by our own team.</p>
-  <div class="locw-grid">
-    {% for ph in work.photos %}
-    <figure class="locw-ph"><img src="{{ ph.src }}" alt="{{ ph.alt }}" loading="lazy" decoding="async"></figure>
-    {% endfor %}
-  </div>
-  <div class="locw-links">
-    {% for pr in work.projects %}<a href="/services/{{ pr.slug }}/">{{ pr.surface }} in {{ loc.name }}<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>{% endfor %}
-    <a href="/gallery/">The full gallery<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </div>
-</section>
+<div class="w"><p class="locw-links">{% for pr in work.projects %}<a href="/services/{{ pr.slug }}/">{{ pr.surface }} in {{ loc.name }} {{ arr | safe }}</a>{% endfor %}<a href="/gallery/">The full gallery {{ arr | safe }}</a></p></div>
 {% endif %}
-
-{% if loc.nearby.length %}
-<section class="sec loc-near" data-theme="light">
-  <span class="kicker">0{{ nNear }} — Nearby</span>
-  <h2 class="dh">We also cover <em>nearby.</em></h2>
-  <ul class="loc-nearby">
-    {% for n in loc.nearby %}<li><a href="/locations/driveways-{{ n.slug }}/">Driveways in {{ n.name }}</a></li>{% endfor %}
-  </ul>
 </section>
-{% endif %}
 
-
-{# No fade element here: .start carries its own paper->ink gradient, same as the
-   homepage. A fade as well as the gradient double-transitions and bands. #}
-<section class="start" data-theme="dark">
-  <div class="start-grid">
-    <div class="start-intro">
-      <div class="kicker rv"><span class="num" style="color:var(--gold)">0{{ nStart }}</span> Get started</div>
-      <h2 class="dh rv">{% if resin %}Resin driveways in {{ loc.name }}{% else %}Driveways in {{ loc.name }}{% endif %}, <em>done right.</em></h2>
-      <p class="sec-lede rv">Tell us about your project and we'll come out, measure up and price it properly — no obligation.</p>
-    </div>
-    <div class="start-form">
-      <a class="start-go rv" href="/get-a-quote/">Start your free quote <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-      <div class="start-or rv">or</div>
-      <div class="start-contact rv">
-        <a href="{{ site.phoneHref }}"><span class="sc-k" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 5 5L19 13l2 5v3a1 1 0 0 1-1 1C11 22 2 13 2 4a1 1 0 0 1 1-1z"/></svg></span> {{ site.phone }}</a>
-        <a href="mailto:{{ site.email }}"><span class="sc-k" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M4 7l8 6 8-6"/></svg></span> {{ site.email }}</a>
-      </div>
-    </div>
-  </div>
+<section class="band sep" id="areas">
+<div class="w two">
+<div>
+<p class="eb">Areas around {{ loc.name }}</p>
+<h2>{{ Name }} and the villages around it</h2>
+<p class="lead">Our base in Taverham puts us within easy reach, so we cover {{ loc.name }} itself and the villages nearby. If yours isn't listed, <a href="#quote">send us your postcode</a> or call us on <a href="{{ site.phoneHref }}">{{ site.phone }}</a>.</p>
+{% if loc.nearby.length %}<p class="near">Also nearby: {% for n in loc.nearby %}<a href="{{ n.href }}">{{ n.label }}</a>{% if not loop.last %}<span aria-hidden="true"> · </span>{% endif %}{% endfor %}</p>{% endif %}
+</div>
+<ul class="towns">
+<li><b>{{ Name }}</b></li>
+{%- for v in loc.villages %}<li>{{ v }}</li>{% endfor -%}
+</ul>
+</div>
 </section>
+
+{% include "sp/faq.njk" %}
+{% include "sp/how.njk" %}
 
 {% set locationSchema = {
   "@context": "https://schema.org",

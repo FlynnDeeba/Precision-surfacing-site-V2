@@ -1,0 +1,88 @@
+{# Footer, quote modal and floating quote button. Needs: svcValue (pre-ticked surface, optional). #}
+{% set chev %}<svg width="8" height="13" viewBox="0 0 8 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l5 5-5 5"/></svg>{% endset %}
+{% set surfaces = [] %}
+{% for x in services | sort(false, false, "order") %}{% set _s = surfaces.push({ name: x.navLabel, url: "/services/" + x.slug + "/", note: x.navNote }) %}{% endfor %}
+
+<footer class="ft">
+<div class="w cols">
+<div><a class="logo" href="/" aria-label="Precision Surfacing home"><b>PRECISION</b><span>SURFACING</span></a><p style="margin-top:16px">Resin, tar and chip, tarmac, block paving and gravel. Based in Taverham, serving the whole of Norfolk.</p></div>
+<div><h3>Surfaces</h3><ul>{% for x in surfaces %}<li><a href="{{ x.url }}">{{ x.name }}</a></li>{% endfor %}</ul></div>
+<div><h3>Company</h3><ul><li><a href="#how">How we work</a></li><li><a href="#areas">Areas we cover</a></li><li><a href="#faq">FAQs</a></li><li><a href="/gallery/">Gallery</a></li><li><a href="/articles/">Articles</a></li><li><a href="/contact/">Contact</a></li><li><a href="#quote">Get a quote</a></li></ul></div>
+<div><h3>Contact</h3><ul><li><a href="{{ site.phoneHref }}">{{ site.phone }}</a></li><li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li><li>Taverham, Norfolk</li></ul></div>
+</div>
+<div class="w legal"><p class="cpy">© <span id="yr">2026</span> {{ site.name }}</p>Precision Surfacing is a trading name of Precision Surfacing and Landscapes Ltd, registered in England &amp; Wales. Company No. 17156744. VAT No. GB 521 3540 32. 254A Fakenham Road, Taverham, Norfolk.</div>
+</footer>
+
+<div class="qm" id="qmodal" role="dialog" aria-modal="true" aria-labelledby="qtitle" hidden>
+<div class="qm-bg" data-close></div>
+<div class="qm-p" tabindex="-1">
+<button class="qm-x" type="button" data-close aria-label="Close"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 1l14 14M15 1L1 15"/></svg></button>
+<h2 class="qm-h" id="qtitle">Get a free quote</h2>
+<form class="form" id="qf" data-phone="{{ site.phone }}" data-email="{{ site.email }}" novalidate>
+<p class="hp" aria-hidden="true"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+<div class="prog" id="qprog"><div class="prog-t"><span id="qstep">Step 1 of 5</span><strong id="qname">What it's for</strong></div><div class="bar"><i id="qbar"></i></div></div>
+<fieldset class="stp">
+<legend>What's it for?</legend>
+<div class="opts c2 c2e">
+<label class="opt"><input type="radio" name="application" value="Driveway"><span>Driveway</span><small>Front or side drive, parking</small></label>
+<label class="opt"><input type="radio" name="application" value="Roadway / access"><span>Roadway</span><small>Access roads, lanes and tracks</small></label>
+<label class="opt"><input type="radio" name="application" value="Patio"><span>Patio</span><small>Garden, seating or terrace</small></label>
+<label class="opt"><input type="radio" name="application" value="Car park"><span>Car park</span><small>Business, farm or shared parking</small></label>
+</div>
+</fieldset>
+<fieldset class="stp" hidden>
+<legend>Which surface?</legend>
+<div class="opts c2 c2e">
+{%- for o in [
+  ["Resin bound", "New or over your existing surface"],
+  ["Tarmac", "Driveways and paths"],
+  ["Tar and chip", "Drives, lanes and tracks"],
+  ["Block paving", "Driveways and patios"],
+  ["Gravel", "Simple and permeable"],
+  ["Not sure yet", "We'll talk it through"]
+] %}
+<label class="opt{% if o[0] == svcValue %} on{% endif %}"><input type="radio" name="service" value="{{ o[0] }}"{% if o[0] == svcValue %} checked{% endif %}><span>{{ o[0] }}</span><small>{{ o[1] }}</small></label>
+{%- endfor %}
+</div>
+</fieldset>
+<fieldset class="stp" hidden>
+<legend>How soon do you need it?</legend>
+<div class="opts c1">
+<label class="opt"><input type="radio" name="timeline" value="As soon as possible"><span>As soon as possible</span><small>Ready to go as soon as you can fit us in</small></label>
+<label class="opt"><input type="radio" name="timeline" value="In the next month or two"><span>In the next month or two</span><small>Planning ahead</small></label>
+<label class="opt"><input type="radio" name="timeline" value="Just getting prices"><span>Just getting prices</span><small>No date in mind yet</small></label>
+</div>
+</fieldset>
+<fieldset class="stp" hidden>
+<legend>Tell us about the job</legend>
+<label for="qc">Postcode<input class="in" id="qc" name="postcode" autocomplete="postal-code"></label>
+<div class="fld">
+<label for="qm">What's going on? <span class="opt-l">Optional</span></label>
+<div class="compose">
+<textarea id="qm" name="details" rows="4" placeholder="For example, about 60 square metres of old concrete at the front, and we'd like it replaced"></textarea>
+<div class="cbar">
+<label class="clip"><input id="qph" class="vh" type="file" accept="image/*" multiple><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21.4 11.1l-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg>Add photos</label>
+<div class="thumbs" id="qthumbs" aria-live="polite"></div>
+</div>
+</div>
+</div>
+</fieldset>
+<fieldset class="stp" hidden>
+<legend>Your details</legend>
+<div class="r">
+<label for="qn">Name<input class="in" id="qn" name="name" autocomplete="name"></label>
+<label for="qp">Phone<input class="in" id="qp" name="phone" type="tel" autocomplete="tel"></label>
+</div>
+<label for="qe">Email<input class="in" id="qe" name="email" type="email" autocomplete="email"></label>
+<p class="note">We only use your details to get back to you about your project.</p>
+</fieldset>
+<p class="err" id="qerr" aria-live="polite"></p>
+<div class="qnav"><button type="button" class="btn k" id="qback" hidden>Back</button><button type="button" class="btn p" id="qnext">Next</button><button type="submit" class="btn p" id="qsend" hidden>Send enquiry</button></div>
+<div class="msg" id="qmsg" hidden></div>
+<p class="qcall">Prefer to talk? Call <a href="{{ site.phoneHref }}">{{ site.phone }}</a></p>
+</form>
+</div>
+</div>
+
+<a class="btn p cb" href="#quote">Get a quote</a>
+

@@ -28,9 +28,16 @@
   <meta name="twitter:image" content="{{ site.url }}{{ site.ogImage }}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Raleway:wght@300;500;600;700&display=swap" rel="stylesheet">
+  {% if standalone %}
+  {# Standalone page design (e.g. /services/resin/): its own fonts + stylesheet, no site-wide CSS #}
+  <link href="{{ pageFonts }}" rel="stylesheet">
+  {% else %}
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Lato:wght@400;700&family=Raleway:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/precision.css' | bust }}">
+  {% if not hideChrome %}<link rel="stylesheet" href="{{ '/assets/css/site-header.css' | bust }}">{% endif %}
+  {% endif %}
   {% if extraCss %}<link rel="stylesheet" href="{{ ('/assets/css/' + extraCss) | bust }}">{% endif %}
+  {% if extraCss2 %}<link rel="stylesheet" href="{{ ('/assets/css/' + extraCss2) | bust }}">{% endif %}
 {% if site.googleAdsId or site.gaId %}
   {# Google tag — loaded once, feeds both Google Ads and Analytics #}
   <script async src="https://www.googletagmanager.com/gtag/js?id={{ site.googleAdsId or site.gaId }}"></script>
@@ -76,7 +83,7 @@
     {% include "partials/sticky-cta.njk" %}
   {% endif %}
 
-  <script src="{{ '/assets/js/precision.js' | bust }}"></script>
+  {% if not standalone %}<script src="{{ '/assets/js/precision.js' | bust }}"></script>{% endif %}
   {% if extraJs %}<script src="{{ ('/assets/js/' + extraJs) | bust }}"></script>{% endif %}
 </body>
 </html>

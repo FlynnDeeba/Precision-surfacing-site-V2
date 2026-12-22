@@ -1,0 +1,22 @@
+{# Areas we cover — postcode checker + towns (src/_data/towns.js). Needs: slug, copy.areas. #}
+<section class="band sep" id="areas">
+<div class="w two">
+<div>
+<p class="eb">Areas we cover</p>
+<h2>{{ copy.areas or "Driveways across Norfolk" }}</h2>
+<p class="lead">We're based in Taverham, just outside Norwich, and work right across the county, from the coast to the Broads and the Brecks. If your town isn't listed, check your postcode or give us a call.</p>
+<div id="cover">
+<form id="pcf" class="pcf">
+<label for="pci" class="eb">Check your postcode</label>
+<input class="in" id="pci" autocomplete="postal-code" placeholder="e.g. NR8 6AB" style="width:11em">
+<button class="btn k" type="submit">Check</button>
+</form>
+<p id="pcr" aria-live="polite"></p>
+<button type="button" id="pcx" class="pcx" hidden>Check another postcode</button>
+</div>
+</div>
+<ul class="towns">
+{%- for t in towns %}{% set tu = ("/locations/resin-driveways-" + t.resin + "/") if (slug == "resin" and t.resin) else (("/locations/driveways-" + t.driveways + "/") if t.driveways else "") %}<li>{% if tu %}<a href="{{ tu }}">{{ t.name }}</a>{% else %}{{ t.name }}{% endif %}</li>{% endfor -%}
+</ul>
+</div>
+</section>

@@ -1,13 +1,16 @@
----
-layout: layouts/location.njk
-locKind: "resin"
-pagination:
-  data: locations.resinDriveways
-  size: 1
-  alias: loc
-  addAllPagesToCollections: true
-permalink: "/locations/resin-driveways-{{ loc.slug }}/"
-eleventyComputed:
-  title: "Resin Driveways in {{ loc.name | safe }} — Precision Surfacing"
-  description: "Resin bound driveways in {{ loc.name | safe }}, Norfolk — permeable, seamless and available in fifty-plus colours. Installed in-house by Precision Surfacing. Free quotes."
+---js
+{
+  layout: "layouts/location.njk",
+  locKind: "resin",
+  svcSlug: "resin",
+  bodyClass: "loc-page",
+  howEyebrow: "Our process",
+  pagination: { data: "locations.resinDriveways", size: 1, alias: "loc", addAllPagesToCollections: true },
+  permalink: (data) => `/locations/resin-driveways-${data.loc.slug}/`,
+  eleventyComputed: {
+    title: (data) => `Resin Driveways in ${data.loc.name} — Precision Surfacing`,
+    description: (data) => `Resin bound driveways in ${data.loc.name}, Norfolk — permeable, seamless and available in fifty-plus colours. Installed in-house by Precision Surfacing. Free quotes.`,
+    faqs: (data) => data.loc.faqs
+  }
+}
 ---

@@ -13,6 +13,8 @@ const ABOUT = "Setting the standard across Norfolk. We pair decades of inherited
 module.exports = [
   {
     slug: "resin",
+    navNote: "Permeable, smooth and low-maintenance",   // short line under the name in the Surfaces dropdown
+    customPage: true,     // /services/resin/ is its own template (src/services-resin.njk), not the shared service layout
     hideHeroLede: true,   // kept for the page description; the hero reads cleaner without it
     order: 1,
     name: "Resin bound",
@@ -141,6 +143,7 @@ module.exports = [
 
   {
     slug: "tarmac",
+    navNote: "Hard-wearing and great value",   // short line under the name in the Surfaces dropdown
     hideHeroLede: true,   // kept for the page description; the hero reads cleaner without it
     order: 3,
     name: "Tarmac",
@@ -216,6 +219,7 @@ module.exports = [
 
   {
     slug: "block-paving",
+    navNote: "Laid on a proper base",   // short line under the name in the Surfaces dropdown
     comingSoon: true,
     order: 4,
     name: "Block paving",
@@ -272,6 +276,10 @@ module.exports = [
 
   {
     slug: "tar-and-chip",
+    navNote: "Long drives, lanes and country homes",   // short line under the name in the Surfaces dropdown
+    // Photo beside the "Why tar and chip" section on the service page
+    whyImage: "/assets/images/tar-and-chip/projects/the-old-hall/the-old-hall-tar-and-chip-driveway-house-entrance.webp",
+    whyImageAlt: "Finished tar and chip driveway at a house entrance, The Old Hall",
     hideHeroLede: true,   // kept for the page description; the hero reads cleaner without it
     hideFinishes: true,
     order: 2,
@@ -354,6 +362,10 @@ module.exports = [
 
   {
     slug: "gravel",
+    navNote: "Simple and permeable",   // short line under the name in the Surfaces dropdown
+    // Photo beside the "Why gravel" section on the service page
+    whyImage: "/assets/images/gravel/projects/norwich-block-edged/norwich-block-edged-gravel-driveway-finished.webp",
+    whyImageAlt: "Finished block-edged gravel driveway, Norwich",
     buildImage: "/assets/images/gravel/projects/norwich-block-edged/norwich-block-edged-gravel-driveway-base-prepared.webp",
     buildImageAlt: "Compacted Type 1 blinded with granite dust, ready for stone",
     hideFinishes: true,   // no colour picker on this page yet

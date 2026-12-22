@@ -1,0 +1,81 @@
+---
+# Resin service page. Everything below the hero comes from layouts/service-page.njk;
+# the front matter here only overrides the resin-specific wording.
+layout: layouts/service-page.njk
+svcSlug: resin
+title: "Resin bound surfacing — Norfolk's resin specialists"
+description: "Resin bound driveways laid in-house across Norfolk — permeable, seamless and available in over fifty colours, on a base built to take them."
+permalink: /services/resin/
+bodyClass: "svc-page svc-resin"
+extraCss2: service-hero.css
+why:
+  h2: "A smooth, natural-stone driveway that drains itself"
+  lead: "Resin bound is natural stone mixed with clear, UV-stable resin and trowelled smooth. Rain drains straight through it, and with no joints or loose stones, there's nowhere for weeds to grow through."
+  img: /assets/images/resin/page/resin-drive.webp
+  alt: "A finished resin driveway"
+  points:
+    - { title: "Instant kerb appeal", text: "A seamless natural-stone finish that lifts the whole front of your house." }
+    - { title: "Often laid over your old drive", text: "If your current drive is sound, we lay straight over it. Less mess, less time and a lower price." }
+    - { title: "Next to no upkeep", text: "No weeding, no raking gravel back, no re-sealing. A brush and the odd jet wash keep it looking new." }
+    - { title: "Drains straight through", text: "No puddles by the front door, and because it's permeable, most front driveways need no planning permission." }
+colours:
+  eyebrow: "Resin colours"
+  h2: "Choose your colour"
+  sub: "Natural stone bound in clear, UV-stable resin, from warm golds to silver greys and near-blacks. Here are some of our clients' favourites, with over fifty more in the book."
+  note: " aggregate"
+  cta: "Can't see the one you want? <a href=\"#quote\">Book a free site visit</a> and we'll bring the full sample book."
+faqs:
+  - q: How long does a resin driveway last?
+    a: Laid on a proper, permeable base, a resin bound driveway typically lasts 15 to 25 years. We use UV-stable resin, so the colour won't yellow or fade in the sun.
+  - q: Do I need planning permission?
+    a: Usually not. Resin bound is permeable, so rain drains straight through it. Non-permeable surfaces over 5 square metres on a front garden normally need permission, but a permeable resin driveway normally doesn't.
+  - q: Can you lay resin over my existing driveway?
+    a: Often, yes. If your tarmac, concrete or block paving is sound and stable, we can lay resin straight over it. If it's cracked, sinking or moving, we dig it out and build a new base. We'll tell you which on the site visit.
+  - q: Why does the base matter so much?
+    a: Resin lets water through, so every layer underneath has to as well. If it doesn't, water gets trapped under the surface and the driveway cracks. Ours are permeable from top to bottom.
+  - q: What colours can I choose?
+    a: Any colour in the Zuffa and Daltex ranges, over 50 in all, from golds and buffs to greys and blends. We can show you samples on the site visit.
+  - q: How long does it take?
+    a: A resin overlay usually takes 2 to 3 days. A full dig-out and rebuild takes 5 to 7 days. You can walk on it the same day and drive on it after a day or two.
+  - q: Do you need a deposit?
+    a: No. We do not require a deposit. Payment terms are set out on your proposal.
+  - q: Do you work in my area?
+    a: We're based in Taverham and cover the whole of Norfolk. Use the postcode checker, or give us a call.
+---
+<section class="rh">
+<div class="w rh-in">
+<div class="t">
+<p class="eb">Resin bound surfacing</p>
+<span class="hbar" aria-hidden="true"></span>
+<h1>Norfolk’s<br>resin<br><em>specialists.</em></h1>
+</div>
+{# Hero tiles are the resin projects themselves (services.js workVisible, galleryOnly excluded):
+   each opens its project in the lightbox, as on the other service pages. #}
+{% set rs = [] %}{% for x in services %}{% if x.slug == "resin" %}{% set _r = rs.push(x) %}{% endif %}{% endfor %}
+{% set work = rs[0].workVisible %}
+<div class="rh-grid" role="group" aria-label="Recent resin driveways">
+{%- for c in [0, 2, 4] %}<div class="rh-col">{% for i in [c, c + 1] %}{% set w = work[i] %}{% if w %}<button type="button" class="ph rh-tile" data-lb="{{ i }}" onclick="openLB({{ i }})" aria-label="View {{ w.title }}, {{ w.place }}"><img src="{{ w.img }}" alt="{{ w.title }}, {{ w.place }}"{% if w.pos %} style="object-position:{{ w.pos }}"{% endif %} decoding="async"><span class="rh-cap">{{ w.place }}</span></button>{% endif %}{% endfor %}</div>{% endfor -%}
+</div>
+</div>
+</section>
+
+<div class="v3h">
+<div class="lb" id="lb">
+  <div class="lb-top"><button class="lb-x" id="lbX" aria-label="Close">CLOSE ✕</button></div>
+  <div class="lb-stage">
+    <div class="lb-view">
+      <div class="lb-head">
+        <span class="lb-label"><span class="lb-pl" id="lbPlace"></span><span class="lb-sep"> — </span><span class="lb-ti" id="lbTitle"></span></span>
+        <span class="lb-count" id="lbCount">01 / 01</span>
+      </div>
+      <div class="lb-frame-wrap">
+        <div class="lb-frame" id="lbFrame"></div>
+        <button class="lb-arrow prev" id="lbPrev" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="lb-arrow next" id="lbNext" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<script>window.WORK = {{ work | dump | safe }};</script>
+<script src="{{ '/assets/js/service.js' | bust }}"></script>

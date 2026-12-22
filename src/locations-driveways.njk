@@ -1,13 +1,15 @@
----
-layout: layouts/location.njk
-locKind: "driveways"
-pagination:
-  data: locations.driveways
-  size: 1
-  alias: loc
-  addAllPagesToCollections: true
-permalink: "/locations/driveways-{{ loc.slug }}/"
-eleventyComputed:
-  title: "Driveways in {{ loc.name | safe }} — Precision Surfacing"
-  description: "Driveway installation and surfacing in {{ loc.name | safe }}, Norfolk — resin bound, tarmac, tar & chip, block paving and gravel, laid in-house. Free, no-obligation quotes."
+---js
+{
+  layout: "layouts/location.njk",
+  locKind: "driveways",
+  bodyClass: "loc-page",
+  howEyebrow: "Our process",
+  pagination: { data: "locations.driveways", size: 1, alias: "loc", addAllPagesToCollections: true },
+  permalink: (data) => `/locations/driveways-${data.loc.slug}/`,
+  eleventyComputed: {
+    title: (data) => `Driveways in ${data.loc.name} — Precision Surfacing`,
+    description: (data) => `Driveway installation and surfacing in ${data.loc.name}, Norfolk — resin bound, tarmac, tar & chip, block paving and gravel, laid in-house. Free, no-obligation quotes.`,
+    faqs: (data) => data.loc.faqs
+  }
+}
 ---

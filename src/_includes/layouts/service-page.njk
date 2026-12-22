@@ -1,0 +1,73 @@
+---
+layout: layouts/sp-base.njk
+# Service page body (resin, tarmac, tar & chip, gravel). The page template supplies only
+# its hero as content; header, footer and quote modal come from sp-base.njk.
+---
+{#- ---------- which service ---------- #}
+{% set slug = service.slug if service else svcSlug %}
+{% set found = [] %}{% for x in services %}{% if x.slug == slug %}{% set _f = found.push(x) %}{% endif %}{% endfor %}
+{% set s = found[0] %}
+{% set copy = {
+  "resin":        { word: "resin",        lay: "the resin",        svc: "Resin bound",  areas: "Resin driveways across Norfolk",        faq: "Resin driveway questions" },
+  "tarmac":       { word: "tarmac",       lay: "the tarmac",       svc: "Tarmac",       areas: "Tarmac driveways across Norfolk",       faq: "Tarmac driveway questions" },
+  "tar-and-chip": { word: "tar and chip", lay: "the tar and chip", svc: "Tar and chip", areas: "Tar and chip driveways across Norfolk", faq: "Tar and chip questions" },
+  "gravel":       { word: "gravel",       lay: "the gravel",       svc: "Gravel",       areas: "Gravel driveways across Norfolk",       faq: "Gravel driveway questions" },
+  "block-paving": { word: "block paving", lay: "the blocks",       svc: "Block paving", areas: "Block paving across Norfolk",           faq: "Block paving questions" }
+}[slug] %}
+
+{#- ---------- section content: page front matter wins, otherwise built from services.js ---------- #}
+{% set w0 = s.work[0] %}
+{% set wy = why or {
+  h2: s.why.heading + " " + s.why.em,
+  lead: s.why.lede,
+  points: s.why.points,
+  img: s.whyImage or (w0.images[1] if (w0.images and w0.images.length > 1) else w0.img),
+  alt: s.whyImageAlt or (w0.title + ", " + w0.place)
+} %}
+{% set showColours = colours or (s.finishes and not s.hideFinishes and s.finishes.items and s.finishes.items[0][3]) %}
+{% set col = colours or {
+  eyebrow: s.name + " " + (s.finishes.kicker | lower) if s.finishes,
+  h2: (s.finishes.heading + " " + s.finishes.em) if s.finishes,
+  sub: (s.finishes.lede | replace("Tap one to see it.", "") | trim) if s.finishes,
+  note: "",
+  cta: "Can't see the one you want? <a href=\"#quote\">Book a free site visit</a> and we'll bring samples."
+} %}
+
+{% set qa = faqs or s.faqs %}
+{{ content | safe }}
+
+<section class="band wd" id="why-{{ slug }}">
+<div class="w">
+<div class="st">
+<div class="st-t">
+<p class="eb">Why {{ copy.word }}</p>
+<h2>{{ wy.h2 }}</h2>
+<p class="lead">{{ wy.lead }}</p>
+<div class="wr-pts">
+{%- for p in wy.points %}{% if loop.index <= 4 %}<div><h3>{{ p.title }}</h3><p>{{ p.text or p.sub }}</p></div>{% endif %}{% endfor -%}
+</div>
+</div>
+<figure class="ph st-img"><img src="{{ wy.img }}" alt="{{ wy.alt }}" loading="lazy" decoding="async"{% if wy.pos %} style="object-position:{{ wy.pos }}"{% endif %}></figure>
+</div>
+</div>
+</section>
+
+{% if showColours %}
+<section class="band sep" id="colours">
+<div class="w">
+<div class="head">
+<div><p class="eb">{{ col.eyebrow }}</p><h2>{{ col.h2 }}</h2></div>
+<p class="sub">{{ col.sub }}</p>
+</div>
+<div class="swg">
+{%- for f in s.finishes.items %}{% if f[3] %}<article class="swc"><figure class="ph"><img src="{{ f[3] }}" alt="{{ f[1] }} {{ copy.word }} sample" width="400" height="400" loading="lazy" decoding="async"></figure><h3>{{ f[1] }}</h3><p>{{ f[2] | capitalize }}{{ col.note }}</p></article>{% endif %}{% endfor -%}
+</div>
+<p class="sw-cta">{{ col.cta | safe }}</p>
+</div>
+</section>
+{% endif %}
+
+{% include "sp/how.njk" %}
+{% include "sp/why-precision.njk" %}
+{% include "sp/areas.njk" %}
+{% include "sp/faq.njk" %}

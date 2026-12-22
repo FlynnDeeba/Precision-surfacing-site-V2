@@ -64,12 +64,76 @@ const NEAR = {
   "wymondham":      ["norwich", "cringleford"]
 };
 
-function build(slug) {
+// Villages and districts around each town, listed in the "Areas around ..." block.
+const VILLAGES = {
+  "aylsham":        ["Blickling", "Burgh-next-Aylsham", "Banningham", "Brampton", "Cawston", "Corpusty", "Erpingham", "Hevingham", "Ingworth", "Itteringham", "Marsham", "Oulton", "Saxthorpe", "Tuttington"],
+  "costessey":      ["Old Costessey", "New Costessey", "Queen's Hills", "Bawburgh", "Easton", "Ringland", "Bowthorpe", "Honingham", "Taverham", "Drayton"],
+  "cringleford":    ["Eaton", "Colney", "Keswick", "Hethersett", "Ketteringham", "Intwood", "Swardeston", "Mulbarton", "East Carleton"],
+  "cromer":         ["Overstrand", "East Runton", "West Runton", "Northrepps", "Southrepps", "Felbrigg", "Roughton", "Aylmerton", "Sidestrand", "Trimingham"],
+  "dereham":        ["Toftwood", "Scarning", "Swanton Morley", "Gressenhall", "Shipdham", "Yaxham", "Mattishall", "Hoe", "Beetley", "North Elmham"],
+  "drayton":        ["Thorpe Marriott", "Taverham", "Horsford", "Hellesdon", "Felthorpe", "Attlebridge", "Costessey", "Horsham St Faith"],
+  "fakenham":       ["Hempton", "Pudding Norton", "Sculthorpe", "Great Ryburgh", "Kettlestone", "Little Snoring", "Great Snoring", "East Barsham", "Tattersett", "Thursford"],
+  "hellesdon":      ["Drayton", "Horsford", "Old Catton", "Sprowston", "Costessey", "Taverham", "Horsham St Faith", "Spixworth"],
+  "holt":           ["Letheringsett", "High Kelling", "Hempstead", "Edgefield", "Hunworth", "Baconsthorpe", "Cley-next-the-Sea", "Glandford", "Weybourne", "Kelling"],
+  "kings-lynn":     ["Gaywood", "South Wootton", "North Wootton", "Castle Rising", "West Lynn", "Clenchwarton", "Terrington St Clement", "Middleton", "Gayton", "Grimston", "West Winch"],
+  "norfolk-broads": ["Wroxham", "Hoveton", "Horning", "Potter Heigham", "Ludham", "Stalham", "Hickling", "Acle", "Brundall", "Reedham"],
+  "north-walsham":  ["Worstead", "Bacton", "Mundesley", "Knapton", "Swafield", "Felmingham", "Antingham", "Westwick", "Edingthorpe", "Witton"],
+  "norwich":        ["Thorpe St Andrew", "Eaton", "Earlham", "Old Catton", "Lakenham", "Trowse", "Bowthorpe", "Poringland", "Hellesdon", "Sprowston"],
+  "sheringham":     ["Upper Sheringham", "Beeston Regis", "West Runton", "Weybourne", "Bodham", "Aylmerton", "Gresham", "Kelling"],
+  "sprowston":      ["Old Catton", "Rackheath", "Thorpe St Andrew", "Salhouse", "Horsham St Faith", "Spixworth", "Great Plumstead", "Blofield"],
+  "taverham":       ["Thorpe Marriott", "Drayton", "Ringland", "Costessey", "Felthorpe", "Attlebridge", "Weston Longville", "Morton on the Hill"],
+  "wymondham":      ["Hethersett", "Morley", "Crownthorpe", "Wicklewood", "Spooner Row", "Ashwellthorpe", "Bunwell", "Barford", "Silfield", "Wramplingham"]
+};
+
+// Photos taken in the town itself, for towns whose project isn't in services.js
+// (so locationWork.js can't match it). Used as the hero when there is no matched work.
+const PHOTO = {
+  "holt":       { src: "/assets/images/resin/projects/holt-golden-harvest/holt-golden-harvest-resin-driveway-finished.webp", alt: "Golden Harvest resin driveway, Holt" },
+  "kings-lynn": { src: "/assets/images/resin/projects/kings-lynn-grey-marble/kings-lynn-grey-marble-resin-driveway-finished.webp", alt: "Grey Marble resin driveway, King's Lynn" },
+  "fakenham":   { src: "/assets/images/resin/projects/fakenham-charcoal/fakenham-charcoal-resin-driveway-finished.webp", alt: "Charcoal resin driveway, Fakenham" }
+};
+
+function list(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a.join(""); }
+
+// Local FAQs. Only facts that hold for every job: no deposit, same-day reply,
+// in-house team, the national permitted-development rule for front driveways.
+function faqs(slug, name, resin) {
+  const v = VILLAGES[slug] || [];
+  const out = [
+    { q: `Do you cover the villages around ${name}?`,
+      a: `Yes. We're based in Taverham and work across ${name} and the villages around it${v.length ? ", including " + list(v.slice(0, 4)) : ""}. If you're not sure we cover you, send us your postcode and we'll confirm.` },
+    resin
+      ? { q: `Is resin bound a good choice for a driveway in ${name}?`,
+          a: "For most homes, yes. Resin bound is permeable, so rain drains straight through. It's seamless, with no joints for weeds, and comes in over fifty colours. It needs a solid base underneath, which our own team digs out and builds before the resin goes down." }
+      : { q: `Which driveway surface suits a home in ${name}?`,
+          a: "It depends on the look you want, your budget, how the ground drains and how much traffic the drive takes. Resin bound is seamless and permeable, tar and chip suits rural and period properties, tarmac is quick and cost-effective, block paving is classic and easy to repair, and gravel is the lowest-cost option. We'll talk you through them at the free site visit." },
+    { q: `Do I need planning permission for a ${resin ? "resin " : ""}driveway in ${name}?`,
+      a: resin
+        ? "Usually not. Resin bound is permeable, so it normally falls within permitted development. If your home is listed, other rules can apply, and we'll point that out at the site visit."
+        : "Usually not, if the surface is permeable or drains into a lawn or border on your own property. A non-permeable surface over 5 square metres of front garden that drains onto the road needs permission. We'll tell you which applies to your drive." },
+    { q: "How quickly will you get back to me?",
+      a: "The same day. We'll arrange a free site visit to measure up and check what's under your current drive, and we'll often price it on the day." },
+    { q: "Do you need a deposit?",
+      a: "No. We don't ask for a deposit on any job. Payment terms are set out on your proposal." }
+  ];
+  return out;
+}
+
+function build(slug, i, resin) {
   return {
     slug,
     name: NAMES[slug],
     note: NOTE[slug],
-    nearby: (NEAR[slug] || []).map((s) => ({ slug: s, name: NAMES[s] }))
+    i,
+    nearby: (NEAR[slug] || []).map((s) => {
+      const r = resin && RESIN.includes(s);
+      return { slug: s, name: NAMES[s],
+        href: r ? `/locations/resin-driveways-${s}/` : `/locations/driveways-${s}/`,
+        label: (r ? "Resin driveways in " : "Driveways in ") + NAMES[s] };
+    }),
+    villages: VILLAGES[slug] || [],
+    photo: PHOTO[slug] || null,
+    faqs: faqs(slug, NAMES[slug], resin)
   };
 }
 
@@ -85,6 +149,6 @@ const RESIN = [
 ];
 
 module.exports = {
-  driveways: GENERAL.map(build),
-  resinDriveways: RESIN.map(build)
+  driveways: GENERAL.map((s, i) => build(s, i, false)),
+  resinDriveways: RESIN.map((s, i) => build(s, i, true))
 };

@@ -1,75 +1,73 @@
 ---
-layout: layouts/base.njk
+layout: layouts/sp-base.njk
+bodyClass: "art-page"
+howEyebrow: "Our process"
 ---
-<main class="article">
-  <header class="art-hero" data-theme="light">
-    <a class="art-back" href="/articles/"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> All articles</a>
-    <span class="art-kicker">{{ tag }}</span>
-    <h1>{{ artTitle | safe }}</h1>
-    <div class="art-meta"><span>Precision Surfacing</span><span class="dot"></span><span>{{ readTime }}</span></div>
-    {% if cover %}
-    <div class="art-cover-wrap">
-      <img class="art-cover" src="{{ cover }}" alt="{{ coverAlt }}" loading="lazy" decoding="async">
-    </div>
-    {% endif %}
-  </header>
+{# Article page: dark title band, wide cover, readable body with a sticky quote card,
+   three more articles, then "Our process" with the quote form. Styles: .ar-* in service-page.css. #}
+{% set arr %}<svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 6h16M11 1l5 5-5 5"/></svg>{% endset %}
+{% set more = [] %}{% for p in collections.all %}{% if p.data.artTitle and p.url != page.url and more.length < 3 %}{% set _m = more.push(p) %}{% endif %}{% endfor %}
 
-  <article class="art-body" data-theme="light">
-    {{ content | safe }}
-  </article>
+<header class="ar-hero">
+<div class="w">
+<a class="ar-back" href="/articles/"><svg width="16" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6H2M7 1L2 6l5 5"/></svg>All articles</a>
+<p class="eb">{{ tag }}</p>
+<span class="hbar" aria-hidden="true"></span>
+<h1>{{ artTitle | safe }}</h1>
+<p class="ar-meta"><span>Precision Surfacing</span><span class="dot" aria-hidden="true"></span><span>{{ readTime }}</span></p>
+</div>
+</header>
 
-  <section class="art-cta" data-theme="dark">
-    <span class="art-kicker">Get started</span>
-    <h2>Ready when <em>you are.</em></h2>
-    <p>Tell us about your project and we'll come and measure up — no pressure, just an honest quote.</p>
-    <a class="start-go" href="/get-a-quote/">Start your free quote <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-  </section>
-</main>
+{% if cover %}
+<div class="ar-cover"><div class="w"><figure class="ph"><img src="{{ cover }}" alt="{{ coverAlt }}" fetchpriority="high" decoding="async"></figure></div></div>
+{% endif %}
 
-<style>
-  .article{background:var(--paper,#EAEDEE)}
-  /* ---- hero ---- */
-  .art-hero{background:var(--paper,#EAEDEE);color:var(--graphite,#1B1D1E);padding:74px 22px 10px;max-width:724px;margin:0 auto}
-  .art-back{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono,"Raleway",sans-serif);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist,#7E817A);font-weight:600;text-decoration:none;transition:color .2s ease}
-  .art-back:hover{color:var(--gold-deep)}
-  .art-back svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.8}
-  .art-kicker{display:block;margin-top:30px;font-family:var(--font-logo,"Raleway",sans-serif);font-weight:600;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-deep)}
-  /* the headline is the one place we still use the serif */
-  .art-hero h1{font-family:var(--sans,"Inter",sans-serif);font-weight:700;font-size:clamp(28px,6.6vw,38px);line-height:1.15;letter-spacing:-.022em;margin:12px 0 0;max-width:20ch;color:var(--ink,#0E0F10)}
-  .art-hero h1 em{font-style:normal;color:var(--gold-deep)}
-  .art-meta{display:flex;align-items:center;justify-content:flex-start;gap:12px;margin-top:20px;font-family:var(--font-logo,"Raleway",sans-serif);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mist,#7E817A)}
-  .art-meta .dot{width:3px;height:3px;border-radius:50%;background:rgba(14,15,16,.28);flex:0 0 auto}
-  /* ---- cover: contained, sits just below the headline, straddling the hero ---- */
-  .art-cover-wrap{max-width:680px;margin-top:24px}
-  .art-cover{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:5px;box-shadow:0 10px 28px rgba(14,15,16,.12)}
-  /* ---- body: sans-first, quiet typography ---- */
-  .art-body{max-width:680px;margin:0 auto;padding:36px 22px 16px}
-  .art-body .lead{font-family:var(--sans,"Inter",sans-serif);font-size:19px;line-height:1.6;font-weight:500;color:var(--graphite,#1B1D1E);margin-bottom:10px}
-  .art-body .lead em{font-style:italic;color:var(--gold-deep)}
-  .art-body h2{font-family:var(--sans,"Inter",sans-serif);font-weight:700;font-size:21px;line-height:1.25;letter-spacing:-.01em;color:var(--ink,#0E0F10);margin:34px 0 12px}
-  .art-body p{font-family:var(--sans,"Inter",sans-serif);font-size:16.5px;line-height:1.75;color:#3c3f3e;margin-bottom:18px}
-  .art-body strong{color:var(--ink,#0E0F10);font-weight:600}
-  .art-body em{font-style:italic}
-  .art-callout{background:#fff;border:1px solid rgba(14,15,16,.1);border-left:3px solid var(--gold-hl);border-radius:5px;padding:22px 24px;margin:32px 0}
-  .art-callout h3{font-family:var(--mono,"Raleway",sans-serif);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:11px}
-  .art-callout p{margin:0;font-family:var(--sans,"Inter",sans-serif);font-size:16px;line-height:1.7;color:#3c3f3e}
-  /* ---- cta ---- */
-  .art-cta{background:var(--ink,#0E0F10);color:#fff;text-align:center;padding:70px 22px 86px;margin-top:38px}
-  .art-cta .art-kicker{color:var(--gold);margin-top:0}
-  .art-cta h2{font-family:var(--serif,"Instrument Serif",serif);font-weight:400;font-size:clamp(30px,7vw,42px);line-height:1.08;margin:12px 0 14px}
-  .art-cta h2 em{font-style:italic;color:var(--gold-hl)}
-  .art-cta p{font-family:var(--sans,"Inter",sans-serif);color:rgba(255,255,255,.6);font-size:15.5px;line-height:1.6;max-width:44ch;margin:0 auto 30px}
-  .art-cta .start-go{display:inline-flex;align-items:center;gap:10px;background:var(--gold-hl);color:var(--ink);text-decoration:none;font-family:var(--mono,"Raleway",sans-serif);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:16px 26px;border-radius:8px;transition:background .2s ease,transform .12s ease}
-  .art-cta .start-go svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9}
-  .art-cta .start-go:hover{background:#F4D44A}
-  .art-cta .start-go:active{transform:scale(.98)}
+<div class="band ar-wrap">
+<div class="w ar-grid">
+<article class="ar-body">
+{{ content | safe }}
+</article>
+<aside class="ar-side">
+<div class="ar-card">
+<p class="eb">Free, no-obligation quote</p>
+<h2>Thinking about a new driveway?</h2>
+<p>We'll come out, measure up and give you one clear price, usually within 24 hours. No deposit.</p>
+<a class="btn p" href="#quote">Get a free quote</a>
+<p class="ar-call">Or call <a href="{{ site.phoneHref }}">{{ site.phone }}</a></p>
+</div>
+</aside>
+</div>
+</div>
 
-  @media (min-width:760px){
-    .art-hero{padding:104px 22px 14px}
-    .art-cover-wrap{margin-top:34px}
-    .art-body{padding:48px 22px 20px}
-    .art-body .lead{font-size:20px}
-    .art-body h2{font-size:23px;margin-top:40px}
-    .art-body p{font-size:17px}
-  }
-</style>
+{% if more.length %}
+<section class="band sep" id="more">
+<div class="w">
+<div class="sec-top"><div><p class="eb">Keep reading</p><h2>More articles</h2></div><a class="all-link" href="/articles/">All articles {{ arr | safe }}</a></div>
+<div class="grid tgrid sw">
+{% for p in more %}
+<a class="tcard acard" href="{{ p.url }}">
+<figure class="ph"><img src="{{ p.data.cover }}" alt="{{ p.data.coverAlt }}" loading="lazy" decoding="async"></figure>
+<span class="atag">{{ p.data.tag.split(" · ")[0] }} · {{ p.data.readTime }}</span>
+<h3>{{ p.data.artTitle | striptags }}</h3>
+<p>{{ p.data.description }}</p>
+<span class="go">Read article {{ arr | safe }}</span>
+</a>
+{% endfor %}
+</div>
+</div>
+</section>
+{% endif %}
+
+{% include "sp/how.njk" %}
+
+{% set articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": (artTitle | striptags),
+  "description": description,
+  "image": (site.url + cover) if cover else undefined,
+  "author": { "@type": "Organization", "name": site.name, "url": site.url },
+  "publisher": { "@type": "Organization", "name": site.name, "url": site.url },
+  "mainEntityOfPage": (site.url + page.url)
+} %}
+<script type="application/ld+json">{{ articleSchema | dump | safe }}</script>

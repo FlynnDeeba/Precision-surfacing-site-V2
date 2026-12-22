@@ -1,0 +1,42 @@
+/* Desktop site header — same design as the service pages' header (service-page.css .hd),
+   used on every other page (partials/nav.njk). Scoped under .psh so it can't clash with
+   precision.css. Desktop only (981px+); below that the original .sitebar + burger menu shows. */
+.psh{--acc:#F0CC3A;--ink:#161616;--lt:#F2F2F0;--mu:#4D4D4D;
+  display:none;position:fixed;top:0;left:0;right:0;z-index:60;color:#fff;
+  background:rgba(24,24,24,0);border-bottom:1px solid transparent;transition:background .35s,border-color .35s;
+  font:400 15px/1.6 Lato,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.psh *{box-sizing:border-box}
+.psh.scrolled{background:rgba(24,24,24,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:rgba(255,255,255,.08)}
+.psh .w{max-width:calc(1240px + 2*max(5vw,16px));margin:0 auto;padding-inline:max(5vw,16px);display:flex;align-items:center;gap:22px;min-height:88px;transition:min-height .35s}
+.psh.scrolled .w{min-height:68px}
+
+.psh .logo{display:inline-flex;flex-direction:column;gap:0;line-height:normal;text-decoration:none;color:#fff;margin-right:auto;transition:transform .35s;transform-origin:left center}
+.psh.scrolled .logo{transform:scale(.88)}
+.psh .logo b{font:640 30px/1 Raleway,Arial,sans-serif;letter-spacing:.13em;margin-right:-.13em}
+.psh .logo span{display:flex;align-items:center;margin-top:4px;font:600 16.5px/1 Raleway,Arial,sans-serif;letter-spacing:.26em}
+.psh .logo span::after{content:"";flex:1;height:2px;background:var(--acc);margin-left:4px}
+
+.psh .nav{display:flex;gap:26px;font-size:15px;font-weight:400}
+.psh .nav a{color:inherit;text-decoration:none;padding:8px 0;background:linear-gradient(var(--acc),var(--acc)) 0 100%/0 2px no-repeat;transition:background-size .3s}
+.psh .nav a:hover,.psh .nav>a[aria-current=page]{background-size:100% 2px}
+
+.psh .ndd{position:relative;display:flex;align-items:center}
+.psh .ndd-t{display:inline-flex;align-items:center;gap:7px}
+.psh .ndd-t .chev{transition:transform .25s}
+.psh .ndd:hover .ndd-t .chev,.psh .ndd:focus-within .ndd-t .chev{transform:rotate(180deg)}
+.psh .ndd-m{position:absolute;top:calc(100% + 10px);left:-18px;min-width:300px;padding:10px;background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.28);display:grid;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .2s,transform .2s,visibility 0s .2s;z-index:70}
+.psh .ndd-m::before{content:"";position:absolute;left:0;right:0;top:-14px;height:14px}
+.psh .ndd:hover .ndd-m,.psh .ndd:focus-within .ndd-m{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}
+.psh .nav .ndd-m a{display:block;padding:12px 14px;border-radius:8px;background:none;font-weight:700;color:var(--ink)}
+.psh .nav .ndd-m a:hover,.psh .nav .ndd-m a:focus-visible{background:var(--lt)}
+.psh .ndd-m small{display:block;margin-top:3px;font-size:13.5px;font-weight:400;color:var(--mu)}
+
+.psh .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;font:700 16px Lato,Arial,sans-serif;text-decoration:none;border:1px solid transparent;border-radius:6px;white-space:nowrap;transition:background .2s,transform .2s;background:var(--acc);color:var(--ink)}
+.psh .btn:hover{transform:translateY(-1px);background:#E3BC22}
+.psh a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+@media(min-width:981px){
+  .psh{display:block}
+  .sitebar{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.psh,.psh *{transition:none!important}}

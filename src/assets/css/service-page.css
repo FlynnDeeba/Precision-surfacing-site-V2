@@ -750,3 +750,23 @@ html body .v3h .hero--full .hero-media::after{background:linear-gradient(to bott
 .home-page .wpa-stats li:nth-child(odd){border-left:0}
 .home-page .wpa-stats li:nth-child(n+3){border-top:1px solid var(--ln)}
 }
+/* Why us, mobile: same total gap between paragraph and stats, with "precision" centred in it */
+@media(max-width:899px){
+.home-page .wpa-defblock{margin-top:33px}
+.home-page .wpa-stats{margin-top:33px}
+}
+/* Why us, desktop: "precision" moves to the left under the kicker, above the paragraph; stats alone on the right */
+@media(min-width:900px){
+.home-page .wpa .w{grid-template-areas:"eb stats" "def stats" "about stats";grid-template-rows:auto auto auto;align-content:center}
+.home-page .wpa-l,.home-page .wpa-r{display:contents}
+.home-page .wpa-eb{grid-area:eb}
+.home-page .wpa-defblock{grid-area:def;margin-top:0}
+.home-page .wpa-about{grid-area:about;margin-top:clamp(22px,2.4vw,32px)}
+.home-page .wpa-stats{grid-area:stats;align-self:center;margin-top:0}
+}
+/* Why us, desktop: definition below the paragraph */
+@media(min-width:900px){
+.home-page .wpa .w{grid-template-areas:"eb stats" "about stats" "def stats"}
+.home-page .wpa-about{margin-top:0}
+.home-page .wpa-defblock{margin-top:clamp(28px,3vw,40px)}
+}

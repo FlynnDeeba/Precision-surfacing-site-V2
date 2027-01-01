@@ -636,3 +636,26 @@ details p{padding:0 40px 22px 0;color:var(--mu);max-width:46em}
 .svc-page .v3h .hero .hs-tile:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
 .svc-page .v3h .hero .hero-copy{padding-bottom:40px}
 }
+/* ---- Full-viewport heroes. svh = the height with the phone's address bar showing, so nothing jumps as it collapses. ---- */
+.hero2,.rh{min-height:100vh;min-height:100svh}
+.rh{display:grid;align-content:center}
+html body .v3h .hero:not(.hero--full){min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+html body .v3h .hero--full{min-height:100vh;min-height:100svh}
+@media(max-width:720px){
+.loc-hero{display:flex;flex-direction:column;align-items:stretch;min-height:100vh;min-height:100svh}
+.loc-hero .bgph{flex:1 0 230px;height:auto}
+.loc-hero .bgph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,22,22,.55) 0%,rgba(22,22,22,0) 28%,rgba(22,22,22,0) 62%,#161616 100%)}
+.loc-hero .ov{display:none}
+.loc-hero .sh-in{position:relative;z-index:1}
+}
+/* ---- iPhone status bar / notch: dark canvas behind the page, header extends under the notch
+   in landscape and home-screen mode, and a solid header on phones so Safari tints the bar to match. ---- */
+html{background:#161616}
+.hd{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+@media(max-width:980px){.hd,.hd.scrolled{background:#161616;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:rgba(255,255,255,.08)}}
+.drawer{padding-top:env(safe-area-inset-top,0px)}
+/* ---- Phone number: bolder wherever it appears ---- */
+a[href^="tel:"]{font-weight:700;white-space:nowrap}
+.ft a[href^="tel:"],.qcall a[href^="tel:"],.qc-foot a[href^="tel:"],.ar-call a[href^="tel:"],.loc-page .lead a[href^="tel:"]{display:inline-flex;align-items:center;gap:.4em;font-size:1.08em;letter-spacing:.01em}
+.ft a[href^="tel:"]::before,.qcall a[href^="tel:"]::before,.qc-foot a[href^="tel:"]::before,.ar-call a[href^="tel:"]::before,.loc-page .lead a[href^="tel:"]::before{content:"";width:.95em;height:.95em;flex:none;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat}
+.ft a[href^="tel:"]{color:#fff}

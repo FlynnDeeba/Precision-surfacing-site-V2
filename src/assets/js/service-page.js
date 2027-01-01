@@ -272,4 +272,6 @@
   function fromHash() { if (location.hash === "#quote") openQuote(); }
   window.addEventListener("hashchange", fromHash);
   fromHash();
+  // The /get-a-quote/ page opens the form as soon as it loads
+  if (document.body.classList.contains("gq-page")) openQuote();
 })();

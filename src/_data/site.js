@@ -2,11 +2,11 @@ module.exports = {
   name: "Precision Surfacing",
   logoMain: "Precision",
   logoSub: "Surfacing",
-  phone: "07946 525674",
-  phoneHref: "tel:07946525674",
+  phone: "01603 555770",
+  phoneHref: "tel:01603555770",
   email: "info@psurfacing.co.uk",
   url: "https://precisionsurfacingnorfolk.co.uk",
-  telephone: "+447946525674",
+  telephone: "+441603555770",
   // Google tag — paste the IDs here and the tag goes on every page.
   // Google Ads conversion ID from Ads > Goals > Conversions (looks like "AW-123456789").
   // Google Analytics 4 measurement ID (looks like "G-ABC1234567"), optional.
@@ -25,7 +25,7 @@ module.exports = {
     name: "Precision Surfacing",
     description: "Norfolk driveway and surfacing specialists — resin bound, tarmac, tar & chip, block paving and gravel.",
     url: "https://precisionsurfacingnorfolk.co.uk",
-    telephone: "+447946525674",
+    telephone: "+441603555770",
     email: "info@psurfacing.co.uk",
     image: "https://precisionsurfacingnorfolk.co.uk/assets/images/resin/projects/wells-silver-grey/wells-silver-grey-resin-driveway-finished.webp",
     priceRange: "££",

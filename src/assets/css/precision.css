@@ -681,3 +681,6 @@
 .lb .lb-arrow:hover svg{stroke:#161616}
 .lb .lb-arrow:active{transform:translateY(-50%) scale(.94)}
 @media(max-width:720px){.lb .lb-arrow{width:52px;height:52px}.lb .lb-arrow.prev{left:8px}.lb .lb-arrow.next{right:8px}.lb .lb-arrow svg{width:26px;height:26px}}
+
+/* Phone number: bolder wherever it appears */
+a[href^="tel:"]{font-weight:700;white-space:nowrap}

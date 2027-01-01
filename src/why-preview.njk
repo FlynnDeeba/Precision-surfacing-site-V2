@@ -1,0 +1,80 @@
+---js
+{
+  layout: "layouts/sp-base.njk",
+  title: "Why Precision — design options (preview)",
+  robots: "noindex, nofollow",
+  bodyClass: "home-page wv-preview",
+  extraCss2: "why-variants.css",
+  eleventyExcludeFromCollections: true,
+  // Only exists on the local dev server (npm start / --serve); never written in a real build.
+  permalink: "/why-preview/"
+}
+---
+{# Three options for the section after the homepage hero. Preview only. #}
+<div class="wv-top"><div class="w"><p>Preview only — pick one and it replaces the current “Why Precision” section on the homepage. This page is never published.</p>
+<nav><a href="#opt-a">A · Definition + stats (now on homepage)</a><a href="#opt-b">B · Current, reworked</a><a href="#opt-c">C · Photo + promise</a><a href="#cards-1">Cards 1 · Overlay</a><a href="#cards-2">Cards 2 · List</a><a href="#cards-3">Cards 3 · Light</a><a href="#cards-4">Cards 4 · Swipe</a></nav></div></div>
+
+{# ============ A: dictionary definition + 4 stats (dark, runs on from the hero) ============ #}
+<div class="wv-label" id="opt-a"><div class="w"><b>A</b> Definition + 4 stats</div></div>
+{% include "sp/why-home.njk" %}
+
+{# ============ B: the current section, reworked ============ #}
+<div class="wv-label" id="opt-b"><div class="w"><b>B</b> Current section, reworked</div></div>
+<section class="wpb">
+<div class="w">
+<div class="wpb-head">
+<div><p class="eb">Why Precision</p><h2>Setting the standard.</h2></div>
+<p class="wpb-lead">For transparency, professionalism and workmanship in the driveway industry. A proper base under every job, a detailed proposal, and the same team from quote to final roll.</p>
+</div>
+<div class="wpb-pts">
+<div class="wpb-pt"><span class="n">01</span><h3>Same-day reply</h3><p>Get in touch and you'll hear from us the same day, not next week.</p></div>
+<div class="wpb-pt"><span class="n">02</span><h3>The price doesn't move</h3><p>What we quote is what you pay. Anything extra is agreed with you, with photos, before we do it.</p></div>
+<div class="wpb-pt"><span class="n">03</span><h3>No deposit</h3><p>We do not require a deposit. Payment terms are set out on your proposal.</p></div>
+<div class="wpb-pt"><span class="n">04</span><h3>Laid in house</h3><p>Every driveway is laid by our own team, from the dig-out to the final roll.</p></div>
+</div>
+</div>
+</section>
+
+{# ============ C: photo + promise list ============ #}
+<div class="wv-label" id="opt-c"><div class="w"><b>C</b> Photo + promise</div></div>
+<section class="wpc">
+<div class="w wpc-in">
+<figure class="wpc-ph"><img src="/assets/images/process/laid-in-house-resin-trowel.webp" alt="Our own team hand-trowelling a resin bound driveway" loading="lazy" decoding="async">
+<figcaption><b>Laid in house</b><span>Our own team, dig-out to final roll</span></figcaption></figure>
+<div class="wpc-txt">
+<p class="eb">Why Precision</p>
+<h2>Setting the standard.</h2>
+<p class="wpc-lead">For transparency, professionalism and workmanship in the driveway industry.</p>
+<ul class="wpc-list">
+<li><i aria-hidden="true"></i><div><h3>Same-day reply</h3><p>You'll hear from us the same day, not next week.</p></div></li>
+<li><i aria-hidden="true"></i><div><h3>The price doesn't move</h3><p>What we quote is what you pay. Extras are agreed with you, with photos, first.</p></div></li>
+<li><i aria-hidden="true"></i><div><h3>No deposit</h3><p>Nothing up front. Payment terms are on your proposal.</p></div></li>
+<li><i aria-hidden="true"></i><div><h3>A proper base, every time</h3><p>Dug out and built up to suit the ground, so the surface lasts.</p></div></li>
+</ul>
+<a class="btn p" href="#quote">Get a free quote</a>
+</div>
+</div>
+</section>
+
+{# ==================== SERVICE CARD OPTIONS ==================== #}
+<div class="wv-label" id="cards-1"><div class="w"><b>1</b> Cards: photo overlay</div></div>
+<section class="scx sc1"><div class="w"><div class="scx-intro"><p class="eb">What we do</p><h2>Five surfaces, all laid by our own team</h2><p class="lead">Every one built on a properly dug and compacted base, so it lasts.</p></div>
+<div class="sc1-grid">{% for sv in surfaceTiles %}<a class="sc1-c{% if loop.first %} big{% endif %}" href="{{ sv.url }}"><img src="{{ sv.img }}" alt="{{ sv.alt }}" loading="lazy" decoding="async"><span class="sc1-t"><h3>{{ sv.name }}</h3><p>{{ sv.text }}</p></span><span class="sc1-go"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></a>{% endfor %}</div>
+</div></section>
+
+<div class="wv-label" id="cards-2"><div class="w"><b>2</b> Cards: compact list</div></div>
+<section class="scx sc2"><div class="w"><div class="scx-intro"><p class="eb">What we do</p><h2>Five surfaces, all laid by our own team</h2><p class="lead">Every one built on a properly dug and compacted base, so it lasts.</p></div>
+<div class="sc2-list">{% for sv in surfaceTiles %}<a class="sc2-r" href="{{ sv.url }}"><img src="{{ sv.img }}" alt="{{ sv.alt }}" loading="lazy" decoding="async"><span class="sc2-t"><h3>{{ sv.name }}</h3><p>{{ sv.text }}</p></span><span class="sc2-go"><svg width="9" height="15" viewBox="0 0 9 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1.5 1.5l6 6-6 6"/></svg></span></a>{% endfor %}</div>
+</div></section>
+
+<div class="wv-label" id="cards-3"><div class="w"><b>3</b> Cards: light</div></div>
+<section class="scx sc3"><div class="w"><div class="scx-intro"><p class="eb">What we do</p><h2>Five surfaces, all laid by our own team</h2><p class="lead">Every one built on a properly dug and compacted base, so it lasts.</p></div>
+<div class="sc3-grid">{% for sv in surfaceTiles %}<a class="sc3-c" href="{{ sv.url }}"><span class="sc3-ph"><img src="{{ sv.img }}" alt="{{ sv.alt }}" loading="lazy" decoding="async"><span class="sc3-n">0{{ loop.index }}</span></span><span class="sc3-b"><h3>{{ sv.name }}</h3><p>{{ sv.text }}</p><span class="sc3-go">Explore <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></span></a>{% endfor %}</div>
+</div></section>
+
+<div class="wv-label" id="cards-4"><div class="w"><b>4</b> Cards: swipe carousel</div></div>
+<section class="scx sc4"><div class="w"><div class="scx-intro"><p class="eb">What we do</p><h2>Five surfaces, all laid by our own team</h2><p class="lead">Every one built on a properly dug and compacted base, so it lasts.</p></div></div>
+<div class="sc4-track">{% for sv in surfaceTiles %}<a class="sc4-c" href="{{ sv.url }}"><span class="sc4-ph"><img src="{{ sv.img }}" alt="{{ sv.alt }}" loading="lazy" decoding="async"></span><span class="sc4-b"><span class="sc4-n">0{{ loop.index }} / 05</span><h3>{{ sv.name }}</h3><p>{{ sv.text }}</p></span></a>{% endfor %}</div>
+<div class="w"><p class="sc4-hint">Swipe to see all five <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h15M11 1l5 5-5 5"/></svg></p></div>
+</section>
+<div class="wv-end"></div>

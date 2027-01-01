@@ -54,20 +54,16 @@ faqs:
   </section>
 </div></div>
 
-{% include "sp/why-precision.njk" %}
+{% include "sp/why-home.njk" %}
 
 <section class="band sep" id="services">
 <div class="w">
 <p class="eb">What we do</p>
 <h2>Five surfaces, all laid by our own team</h2>
 <p class="lead">Every one built on a properly dug and compacted base, so it lasts.</p>
-<div class="bento b5">
+<div class="sc1-grid">
 {% for sv in surfaceTiles %}
-<article class="tile{% if loop.first %} t0{% endif %}">
-<figure class="bgph"><img src="{{ sv.img }}" alt="{{ sv.alt }}" loading="lazy" decoding="async"></figure>
-<div class="ov"></div>
-<a class="tl-link" href="{{ sv.url }}"><span class="cap"><span class="ln" aria-hidden="true"></span><h3>{{ sv.name }}</h3><p>{{ sv.text }}</p><span class="go">Explore {{ sv.name | lower }} {{ arr | safe }}</span></span></a>
-</article>
+<a class="sc1-c{% if loop.first %} big{% endif %}" href="{{ sv.url }}"><img src="{{ sv.img }}" alt="{{ sv.alt }}" loading="lazy" decoding="async"><span class="sc1-t"><h3>{{ sv.name }}</h3><p>{{ sv.text }}</p></span><span class="sc1-go" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h15M11 1l5 5-5 5"/></svg></span></a>
 {% endfor %}
 </div>
 </div>

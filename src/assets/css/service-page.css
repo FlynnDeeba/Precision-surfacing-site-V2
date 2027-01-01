@@ -648,14 +648,26 @@ html body .v3h .hero--full{min-height:100vh;min-height:100svh}
 .loc-hero .ov{display:none}
 .loc-hero .sh-in{position:relative;z-index:1}
 }
-/* ---- iPhone status bar / notch: dark canvas behind the page, header extends under the notch
-   in landscape and home-screen mode, and a solid header on phones so Safari tints the bar to match. ---- */
+/* ---- iPhone status bar / notch: dark canvas behind the page; header extends under the notch
+   in landscape and home-screen mode. Header stays see-through over the hero until you scroll. ---- */
 html{background:#161616}
 .hd{padding-top:env(safe-area-inset-top,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
-@media(max-width:980px){.hd,.hd.scrolled{background:#161616;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:rgba(255,255,255,.08)}}
 .drawer{padding-top:env(safe-area-inset-top,0px)}
 /* ---- Phone number: bolder wherever it appears ---- */
 a[href^="tel:"]{font-weight:700;white-space:nowrap}
 .ft a[href^="tel:"],.qcall a[href^="tel:"],.qc-foot a[href^="tel:"],.ar-call a[href^="tel:"],.loc-page .lead a[href^="tel:"]{display:inline-flex;align-items:center;gap:.4em;font-size:1.08em;letter-spacing:.01em}
 .ft a[href^="tel:"]::before,.qcall a[href^="tel:"]::before,.qc-foot a[href^="tel:"]::before,.ar-call a[href^="tel:"]::before,.loc-page .lead a[href^="tel:"]::before{content:"";width:.95em;height:.95em;flex:none;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z'/%3E%3C/svg%3E") center/contain no-repeat}
 .ft a[href^="tel:"]{color:#fff}
+/* Homepage hero on phones: keep the photo bright. Only a light shade at the very top so the logo and menu read;
+   the fade only starts behind the text at the bottom. */
+@media(max-width:719px){
+html body .v3h .hero--full .hero-media::after{background:linear-gradient(to bottom,rgba(8,8,9,.5) 0,rgba(8,8,9,.18) 70px,rgba(8,8,9,0) 140px),linear-gradient(to bottom,rgba(10,10,11,0) 0%,rgba(10,10,11,0) 36%,rgba(10,10,11,.38) 54%,rgba(10,10,11,.8) 76%,rgba(10,10,11,.96) 92%,var(--ink) 100%)}
+}
+/* Heroes run under Safari's bottom toolbar too (lvh = full screen height with the bars hidden).
+   The extra bottom padding (lvh - svh = the toolbar height) keeps text and buttons clear of the toolbar. */
+@supports (height:100lvh){
+.hero2,.rh,html body .v3h .hero--full,html body .v3h .hero:not(.hero--full){min-height:100lvh;padding-bottom:calc(100lvh - 100svh)}
+@media(max-width:720px){.loc-hero{min-height:100lvh;padding-bottom:calc(100lvh - 100svh)}}
+}
+/* A .w inside a grid/flex hero would otherwise shrink to its content (narrow, centred collage) */
+.rh>.w,.loc-hero>.sh-in,.gq-hero>.sh-in{width:100%}
